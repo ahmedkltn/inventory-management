@@ -1,0 +1,91 @@
+{% extends "inventory/base.html" %} {% block content %}
+<h2>Dashboard</h2>
+<div class="grid">
+  <article>
+    <h3>Products</h3>
+    <p>{{ products_count }}</p>
+  </article>
+  <article>
+    <h3>Total Stock</h3>
+    <p>{{ total_stock }}</p>
+  </article>
+  <article>
+    <h3>Low Stock (<= reorder)</h3>
+    <p>{{ low_stock|length }}</p>
+  </article>
+</div>
+
+<h3>Low Stock (Top 10)</h3>
+<table>
+  <tr>
+    <th>SKU</th>
+    <th>Name</th>
+    <th>Stock</th>
+    <th>Reorder</th>
+  </tr>
+  {% for p in low_stock %}
+  <tr>
+    <td>{{ p.sku }}</td>
+    <td><a href="{{ p.get_absolute_url }}">{{ p.name }}</a></td>
+    <td>{{ p.stock }}</td>
+    <td>{{ p.reorder_level }}</td>
+  </tr>
+  {% empty %}
+  <tr>
+    <td colspan="4">All good ✅</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h3>Recent Purchases</h3>
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Supplier</th>
+    <th>Status</th>
+    <th>Ordered at</th>
+    <th>Total</th>
+    <th></th>
+  </tr>
+  {% for po in recent_purchases %}
+  <tr>
+    <td>{{ po.id }}</td>
+    <td>{{ po.supplier }}</td>
+    <td>{{ po.status }}</td>
+    <td>{{ po.ordered_at|date:"Y-m-d H:i" }}</td>
+    <td>{{ po.total_cost }}</td>
+    <td><a href="{% url 'inventory:purchase_update' po.pk %}">Open</a></td>
+  </tr>
+  {% empty %}
+  <tr>
+    <td colspan="6">No recent purchases.</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h3>Recent Sales</h3>
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Customer</th>
+    <th>Status</th>
+    <th>Sold at</th>
+    <th>Total</th>
+    <th></th>
+  </tr>
+  {% for so in recent_sales %}
+  <tr>
+    <td>{{ so.id }}</td>
+    <td>{{ so.customer }}</td>
+    <td>{{ so.status }}</td>
+    <td>{{ so.sold_at|date:"Y-m-d H:i" }}</td>
+    <td>{{ so.total_price }}</td>
+    <td><a href="{% url 'inventory:sale_update' so.pk %}">Open</a></td>
+  </tr>
+  {% empty %}
+  <tr>
+    <td colspan="6">No recent sales.</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

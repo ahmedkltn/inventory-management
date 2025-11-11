@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Inventory</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+  </head>
+  <body>
+    <nav class="container">
+      <ul>
+        <li>
+          <strong><a href="{% url 'inventory:dashboard' %}">Inventory</a></strong>
+        </li>
+      </ul>
+      <ul>
+        <li><a href="{% url 'inventory:product_list' %}">Products</a></li>
+        <li><a href="{% url 'inventory:supplier_list' %}">Suppliers</a></li>
+        <li><a href="{% url 'inventory:category_list' %}">Categories</a></li>
+        <li><a href="{% url 'inventory:purchase_list' %}">Purchases</a></li>
+        <li><a href="{% url 'inventory:sale_list' %}">Sales</a></li>
+      </ul>
+    </nav>
+    <main class="container">
+      {% if messages %}{% for m in messages %}
+      <article class="secondary">{{ m }}</article>
+      {% endfor %}{% endif %} {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

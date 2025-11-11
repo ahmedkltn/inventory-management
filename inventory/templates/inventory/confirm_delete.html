@@ -1,0 +1,4 @@
+{% extends "inventory/base.html" %}{% block content %}
+<h3>Delete?</h3>
+<form method="post">{% csrf_token %}<button type="submit">Confirm delete</button></form>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "inventory/base.html" %}{% block content %}
+<h2>{{ object.name }}</h2>
+<ul>
+  <li><strong>SKU:</strong> {{ object.sku }}</li>
+  <li><strong>Category:</strong> {{ object.category }}</li>
+  <li><strong>Supplier:</strong> {{ object.supplier|default:"—" }}</li>
+  <li><strong>Unit price:</strong> {{ object.unit_price }}</li>
+  <li><strong>Stock:</strong> {{ object.stock }}</li>
+</ul>
+<a role="button" href="{% url 'inventory:product_update' object.pk %}">Edit</a>
+{% endblock %}

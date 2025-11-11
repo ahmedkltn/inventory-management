@@ -1,0 +1,34 @@
+{% extends "inventory/base.html" %}{% block content %}
+<h2>Purchase Order {{ po.id|default:"(new)" }}</h2>
+<form method="post">{% csrf_token %}
+  <label>Supplier
+    <select name="supplier" required>
+      {% for s in suppliers %}
+        <option value="{{ s.id }}" {% if po.supplier_id == s.id %}selected{% endif %}>{{ s.name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>Status
+    <select name="status">
+      <option value="DRAFT" {% if po.status == "DRAFT" %}selected{% endif %}>Draft</option>
+      <option value="CONFIRMED" {% if po.status == "CONFIRMED" %}selected{% endif %}>Confirmed</option>
+    </select>
+  </label>
+
+  {{ formset.management_form }}
+  <table>
+    <tr><th>Product</th><th>Qty</th><th>Unit cost</th><th>Delete?</th></tr>
+    {% for f in formset %}
+      <tr>
+        <td>{{ f.product }}</td>
+        <td>{{ f.quantity }}</td>
+        <td>{{ f.unit_cost }}</td>
+        <td>{{ f.DELETE }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+
+  <button type="submit">Save</button>
+</form>
+{% endblock %}

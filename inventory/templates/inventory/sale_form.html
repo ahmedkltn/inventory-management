@@ -1,0 +1,41 @@
+{% extends "inventory/base.html" %}
+{% block content %}
+<h2>Sale Order {{ so.id|default:"(new)" }}</h2>
+
+<form method="post">
+  {% csrf_token %}
+
+  <label>Customer
+    <select name="customer" required>
+      {% for c in customers %}
+        <option value="{{ c.id }}" {% if so.customer_id == c.id %}selected{% endif %}>
+          {{ c.name }}
+        </option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>Status
+    <select name="status">
+      <option value="DRAFT" {% if so.status == "DRAFT" %}selected{% endif %}>Draft</option>
+      <option value="CONFIRMED" {% if so.status == "CONFIRMED" %}selected{% endif %}>Confirmed</option>
+    </select>
+  </label>
+
+  {{ formset.management_form }}
+  <table>
+    <tr><th>Product</th><th>Quantity</th><th>Unit Price</th><th>Delete</th></tr>
+    {% for f in formset %}
+    <tr>
+      <td>{{ f.product }}</td>
+      <td>{{ f.quantity }}</td>
+      <td>{{ f.unit_price }}</td>
+      <td>{{ f.DELETE }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <button type="submit">Save</button>
+</form>
+
+{% endblock %}
